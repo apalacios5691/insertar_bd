@@ -1,0 +1,37 @@
+services:
+  # El equivalente a "Apache + PHP" en XAMPP
+  webserver:
+    build: . # Esto le indica que lea el Dockerfile en este mismo directorio
+    container_name: mi_servidor_php
+    ports:
+      - "80:80"
+    volumes:
+      - ./html:/var/www/html # Aquí guardas tu código PHP
+
+  # El equivalente a "MySQL/MariaDB" en XAMPP
+  database:
+    image: mariadb:latest
+    container_name: mi_base_datos
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: mi_proyecto
+      MYSQL_USER: dev_user
+      MYSQL_PASSWORD: dev_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  # El equivalente a entrar a "localhost/phpmyadmin" en XAMPP
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: mi_phpmyadmin
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: database
+    depends_on:
+      - database
+
+volumes:
+  db_data:
